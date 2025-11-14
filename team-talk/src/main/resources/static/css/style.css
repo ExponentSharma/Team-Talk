@@ -1,0 +1,132 @@
+/* ------------------ GLOBAL ------------------ */
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;          /* Better for mobile browsers */
+}
+
+/* ------------------ MAIN WRAPPER ------------------ */
+.chat-wrapper {
+    width: 95%;
+    max-width: 500px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    padding: 20px;
+    box-sizing: border-box;
+    margin: 10px;               /* Prevents edge sticking on small screens */
+}
+
+/* ------------------ SECTIONS ------------------ */
+.join-section,
+.chat-section {
+    display: none;
+    flex-direction: column;
+}
+
+.join-section.active,
+.chat-section.active {
+    display: flex;
+}
+
+/* ------------------ INPUTS & BUTTON ------------------ */
+input[type="text"] {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+button {
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* ------------------ MESSAGE AREA ------------------ */
+#messageArea {
+    list-style: none;
+    padding: 10px;
+    margin: 0 0 12px 0;
+    max-height: 50vh;           /* Responsive height */
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+    box-sizing: border-box;
+}
+
+#messageArea li {
+    margin-bottom: 10px;
+    padding: 8px;
+    background: #e1f5fe;
+    border-radius: 8px;
+    word-break: break-word;     /* Long messages won't break layout */
+}
+
+/* ------------------ ONLINE USER LIST ------------------ */
+.user-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin-top: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    scrollbar-width: thin;      /* For modern browsers */
+}
+
+.online-user-item {
+    background: #f1f3f4;
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    gap: 6px;
+    font-size: 14px;
+}
+
+/* Avatar */
+.avatar-small {
+    width: 28px;
+    height: 28px;
+    background: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* ------------------ MOBILE RESPONSIVENESS ------------------ */
+@media (max-width: 600px) {
+    .chat-wrapper {
+        padding: 15px;
+    }
+
+    input, button {
+        font-size: 14px;
+    }
+
+    #messageArea {
+        max-height: 45vh;      /* Slightly shorter for small phones */
+    }
+}

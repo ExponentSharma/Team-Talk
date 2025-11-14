@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Chat App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- WebSocket dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/stompjs@2.3.3/lib/stomp.min.js"></script>
+    <script src="/js/main.js"></script>
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+
+<div class="chat-wrapper">
+    <div id="onlineUsersList" class="user-list"></div>
+
+    <h3>
+        Chat Room - <span id="currentUser"></span>
+        <br>
+        <small style="color:#888;">Online: <span id="onlineUsersCount">0</span></small>
+    </h3>
+
+    <div class="join-section active" id="joinSection">
+        <input type="text" id="username" placeholder="👤 Enter your name..." autofocus />
+        <button onclick="connect()">🚀 Join Chat</button>
+    </div>
+
+    <div class="chat-section" id="chat-container">
+        <ul id="messageArea"></ul>
+        <input type="text" id="message" onkeypress="sendMessage(event)" placeholder="💬 Type your message..." />
+    </div>
+</div>
+
+</body>
+</html>
